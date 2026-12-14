@@ -28,6 +28,9 @@
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="KITCHEN_CAPACITY" value="5"/>
+        <env name="KITCHEN_PREP_SECONDS" value="60"/>
+        <env name="KITCHEN_AUTO_COMPLETE" value="false"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
