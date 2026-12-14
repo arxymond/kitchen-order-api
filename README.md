@@ -204,12 +204,3 @@ A plain "count active orders, then insert" has a race: two requests can both see
 
 GitHub Actions runs the suite on every push (`.github/workflows/tests.yml`).
 
----
-
-## With more time
-
-- **Real queueing instead of rejection.** Hold rejected orders in a `queued` state and promote them (VIP first) when a slot frees up, so customers don't have to retry.
-- **Capacity by pickup time.** Spread orders across time windows by pickup time instead of only counting orders active right now.
-- **Production setup:** MySQL/PostgreSQL, PHP-FPM + nginx or Octane instead of the built-in server, Redis queue, and Supervisor for the worker.
-- **API hardening:** authentication, rate limiting per client, `Idempotency-Key` support on `POST /orders`, an OpenAPI spec, and pagination for the active list.
-- `GET /orders/{id}` so customers can poll their order's status.
