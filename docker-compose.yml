@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    image: kitchen-order-api
+    ports:
+      - "8000:8000"
+    environment:
+      RUN_MIGRATIONS: "true"
+      KITCHEN_CAPACITY: ${KITCHEN_CAPACITY:-5}
+      KITCHEN_PREP_SECONDS: ${KITCHEN_PREP_SECONDS:-60}
+      KITCHEN_AUTO_COMPLETE: ${KITCHEN_AUTO_COMPLETE:-true}
+    volumes:
+      - db:/app/storage/db
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Background processing: runs the delayed AutoCompleteOrder jobs.
+  worker:
+    image: kitchen-order-api
+    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=3"]
+    environment:
+      KITCHEN_CAPACITY: ${KITCHEN_CAPACITY:-5}
+      KITCHEN_PREP_SECONDS: ${KITCHEN_PREP_SECONDS:-60}
+      KITCHEN_AUTO_COMPLETE: ${KITCHEN_AUTO_COMPLETE:-true}
+    volumes:
+      - db:/app/storage/db
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db:
